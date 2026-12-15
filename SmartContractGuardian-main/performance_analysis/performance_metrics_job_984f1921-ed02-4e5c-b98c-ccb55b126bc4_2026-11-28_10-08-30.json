@@ -1,0 +1,66 @@
+{
+  "run_info": {
+    "timestamp": "2026-11-28_10-04-08",
+    "config": {
+      "analyzer_model": "qwen2.5-coder:7b",
+      "skeptic_model": "qwen2.5-coder:7b",
+      "exploiter_model": "qwen2.5-coder:7b",
+      "generator_model": "qwen2.5-coder:7b",
+      "context_model": "qwen2.5-coder:7b",
+      "all_models": null,
+      "use_rag": true,
+      "skip_poc": false,
+      "auto_run": true
+    },
+    "total_time_seconds": 261.2906320095062
+  },
+  "token_usage": {
+    "by_agent": {
+      "skeptic": {
+        "prompt_tokens": 616,
+        "completion_tokens": 158,
+        "total_tokens": 774,
+        "call_count": 1
+      }
+    },
+    "by_model": {
+      "qwen2.5-coder:7b": {
+        "prompt_tokens": 616,
+        "completion_tokens": 158,
+        "total_tokens": 774,
+        "call_count": 1
+      }
+    },
+    "total": {
+      "prompt_tokens": 616,
+      "completion_tokens": 158,
+      "total_tokens": 774,
+      "call_count": 1
+    }
+  },
+  "code_metrics": {
+    "total_lines": 15,
+    "file_count": 1,
+    "files": [
+      "C:\\Project\\VLD\\uploads\\984f1921-ed02-4e5c-b98c-ccb55b126bc4_ReentrancyVault.sol"
+    ]
+  },
+  "time_metrics": {
+    "total_seconds": 261.2906320095062,
+    "stage_times": {
+      "initialization": 0.0009996891021728516,
+      "static_analysis": 3.478937864303589,
+      "project_context_agent": 0.001993417739868164,
+      "analyzer_agent": 185.70884013175964,
+      "skeptic_agent": 49.57924246788025,
+      "exploiter_agent": 0.0,
+      "generator_agent": 16.784701585769653,
+      "exploit_runner": 5.728916645050049,
+      "results_reporting": 0.0
+    }
+  },
+  "derived_metrics": {
+    "tokens_per_second": 2.962218714262364,
+    "tokens_per_loc": 51.6
+  }
+}

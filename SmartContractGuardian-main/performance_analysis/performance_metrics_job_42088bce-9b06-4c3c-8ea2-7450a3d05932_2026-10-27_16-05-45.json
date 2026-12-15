@@ -1,0 +1,78 @@
+{
+  "run_info": {
+    "timestamp": "2026-10-27_16-03-28",
+    "config": {
+      "analyzer_model": "qwen2.5-coder:7b",
+      "skeptic_model": "qwen2.5-coder:7b",
+      "exploiter_model": "qwen2.5-coder:7b",
+      "generator_model": "qwen2.5-coder:7b",
+      "context_model": "qwen2.5-coder:7b",
+      "all_models": null,
+      "use_rag": true,
+      "skip_poc": false,
+      "auto_run": true
+    },
+    "total_time_seconds": 137.37870860099792
+  },
+  "token_usage": {
+    "by_agent": {
+      "analyzer": {
+        "prompt_tokens": 3558,
+        "completion_tokens": 448,
+        "total_tokens": 4006,
+        "call_count": 1
+      },
+      "skeptic": {
+        "prompt_tokens": 845,
+        "completion_tokens": 327,
+        "total_tokens": 1172,
+        "call_count": 1
+      },
+      "exploiter": {
+        "prompt_tokens": 579,
+        "completion_tokens": 175,
+        "total_tokens": 754,
+        "call_count": 1
+      }
+    },
+    "by_model": {
+      "qwen2.5-coder:7b": {
+        "prompt_tokens": 4982,
+        "completion_tokens": 950,
+        "total_tokens": 5932,
+        "call_count": 3
+      }
+    },
+    "total": {
+      "prompt_tokens": 4982,
+      "completion_tokens": 950,
+      "total_tokens": 5932,
+      "call_count": 3
+    }
+  },
+  "code_metrics": {
+    "total_lines": 14,
+    "file_count": 1,
+    "files": [
+      "C:\\Project\\VLD\\uploads\\42088bce-9b06-4c3c-8ea2-7450a3d05932_PastedContract.sol"
+    ]
+  },
+  "time_metrics": {
+    "total_seconds": 137.37870860099792,
+    "stage_times": {
+      "initialization": 0.0019996166229248047,
+      "static_analysis": 3.776827573776245,
+      "project_context_agent": 0.0031647682189941406,
+      "analyzer_agent": 32.87954831123352,
+      "skeptic_agent": 16.38603639602661,
+      "exploiter_agent": 9.917053937911987,
+      "generator_agent": 69.96208262443542,
+      "exploit_runner": 4.446466684341431,
+      "results_reporting": 0.0
+    }
+  },
+  "derived_metrics": {
+    "tokens_per_second": 43.1799080105555,
+    "tokens_per_loc": 423.7142857142857
+  }
+}

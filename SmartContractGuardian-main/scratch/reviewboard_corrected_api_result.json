@@ -1,0 +1,227 @@
+{
+  "job_id": "e0f7b4f2-2ec5-47f4-91e4-829331bd0503",
+  "performance_metrics": {
+    "code_metrics": {
+      "file_count": 1,
+      "files": [
+        "C:\\Project\\VLD\\uploads\\e0f7b4f2-2ec5-47f4-91e4-829331bd0503_PastedContract.sol"
+      ],
+      "total_lines": 47
+    },
+    "derived_metrics": {
+      "tokens_per_loc": 87.44680851063829,
+      "tokens_per_second": 122.24998921892382
+    },
+    "run_info": {
+      "config": {
+        "all_models": null,
+        "analyzer_model": "qwen2.5-coder:7b",
+        "auto_run": false,
+        "context_model": "qwen2.5-coder:7b",
+        "exploiter_model": "qwen2.5-coder:7b",
+        "generator_model": "qwen2.5-coder:7b",
+        "skeptic_model": "qwen2.5-coder:7b",
+        "skip_poc": true,
+        "use_rag": true
+      },
+      "timestamp": "2026-11-27_23-59-33",
+      "total_time_seconds": 33.61963486671448
+    },
+    "time_metrics": {
+      "stage_times": {
+        "analyzer_agent": 26.188397645950317,
+        "initialization": 0.0,
+        "project_context_agent": 0.0009198188781738281,
+        "results_reporting": 0.0,
+        "skeptic_agent": 6.67547869682312,
+        "static_analysis": 0.7523214817047119
+      },
+      "total_seconds": 33.61963486671448
+    },
+    "token_usage": {
+      "by_agent": {
+        "analyzer": {
+          "call_count": 1,
+          "completion_tokens": 589,
+          "prompt_tokens": 2576,
+          "total_tokens": 3165
+        },
+        "skeptic": {
+          "call_count": 1,
+          "completion_tokens": 120,
+          "prompt_tokens": 825,
+          "total_tokens": 945
+        }
+      },
+      "by_model": {
+        "qwen2.5-coder:7b": {
+          "call_count": 2,
+          "completion_tokens": 709,
+          "prompt_tokens": 3401,
+          "total_tokens": 4110
+        }
+      },
+      "total": {
+        "call_count": 2,
+        "completion_tokens": 709,
+        "prompt_tokens": 3401,
+        "total_tokens": 4110
+      }
+    }
+  },
+  "results": {
+    "generated_pocs": [],
+    "project_context": {
+      "contract_details": [
+        {
+          "events": [],
+          "file": "e0f7b4f2-2ec5-47f4-91e4-829331bd0503_PastedContract.sol",
+          "functions": [
+            {
+              "body": "\n        coordinator = msg.sender;\n    ",
+              "external_calls": [],
+              "modifiers": [],
+              "mutability": "",
+              "name": "constructor",
+              "signature": "constructor()",
+              "state_reads": [
+                "coordinator"
+              ],
+              "state_writes": [
+                "coordinator"
+              ],
+              "visibility": ""
+            },
+            {
+              "body": "\n        reviewCount += 1;\n        reviews[reviewCount] = Review({approved: false});\n    ",
+              "external_calls": [],
+              "modifiers": [
+                "onlyCoordinator",
+                "whileOpen"
+              ],
+              "mutability": "",
+              "name": "addReview",
+              "signature": "addReview()",
+              "state_reads": [
+                "reviews",
+                "reviewCount"
+              ],
+              "state_writes": [
+                "reviews",
+                "reviewCount"
+              ],
+              "visibility": "external"
+            },
+            {
+              "body": "\n        require(reviewId > 0 && reviewId <= reviewCount, \"Unknown review\");\n\n        Review storage review = reviews[reviewId];\n        require(review.approved != approved, \"Approval unchanged\");\n\n        review.approved = approved;\n        if (approved) {\n            approvedCount += 1;\n        } else {\n            approvedCount -= 1;\n        }\n    ",
+              "external_calls": [],
+              "modifiers": [
+                "onlyCoordinator",
+                "whileOpen"
+              ],
+              "mutability": "",
+              "name": "setApproval",
+              "signature": "setApproval(uint256 reviewId, bool approved)",
+              "state_reads": [
+                "reviews",
+                "reviewCount",
+                "approvedCount"
+              ],
+              "state_writes": [
+                "approvedCount"
+              ],
+              "visibility": "external"
+            },
+            {
+              "body": "\n        require(reviewCount > 0, \"No reviews\");\n        require(approvedCount == reviewCount, \"Reviews pending\");\n        finalized = true;\n    ",
+              "external_calls": [],
+              "modifiers": [
+                "onlyCoordinator",
+                "whileOpen"
+              ],
+              "mutability": "",
+              "name": "finalize",
+              "signature": "finalize()",
+              "state_reads": [
+                "reviews",
+                "reviewCount",
+                "approvedCount",
+                "finalized"
+              ],
+              "state_writes": [
+                "approvedCount",
+                "finalized"
+              ],
+              "visibility": "external"
+            }
+          ],
+          "generated_getters": [
+            "reviews()",
+            "reviewCount()",
+            "approvedCount()",
+            "finalized()"
+          ],
+          "inherits": [],
+          "modifiers": [
+            {
+              "name": "onlyCoordinator",
+              "parameters": ""
+            },
+            {
+              "name": "whileOpen",
+              "parameters": ""
+            }
+          ],
+          "name": "ReviewBoard",
+          "state_variables": [
+            {
+              "name": "coordinator",
+              "type": "immutable",
+              "visibility": ""
+            },
+            {
+              "name": "reviews",
+              "type": "mapping(uint256 => Review)",
+              "visibility": "public"
+            },
+            {
+              "name": "reviewCount",
+              "type": "uint256",
+              "visibility": "public"
+            },
+            {
+              "name": "approvedCount",
+              "type": "uint256",
+              "visibility": "public"
+            },
+            {
+              "name": "finalized",
+              "type": "bool",
+              "visibility": "public"
+            }
+          ],
+          "type": "contract"
+        }
+      ],
+      "contract_files": [
+        "e0f7b4f2-2ec5-47f4-91e4-829331bd0503_PastedContract.sol"
+      ],
+      "dependencies": [],
+      "important_functions": [],
+      "insights": [
+        "ReviewBoard declares 5 state variable(s), 4 function declaration(s), and 4 public getter(s)."
+      ],
+      "mermaid_diagram": "graph TD\nn0[\"ReviewBoard\"]",
+      "recommendations": [],
+      "stats": {
+        "total_contracts": 1,
+        "total_recommendations": 0,
+        "total_relationships": 0,
+        "total_vulnerabilities": 0
+      },
+      "vulnerabilities": []
+    },
+    "rechecked_vulnerabilities": []
+  },
+  "status": "completed"
+}

@@ -1,0 +1,78 @@
+{
+  "run_info": {
+    "timestamp": "2026-10-27_15-49-54",
+    "config": {
+      "analyzer_model": "qwen2.5-coder:7b",
+      "skeptic_model": "qwen2.5-coder:7b",
+      "exploiter_model": "qwen2.5-coder:7b",
+      "generator_model": "qwen2.5-coder:7b",
+      "context_model": "qwen2.5-coder:7b",
+      "all_models": null,
+      "use_rag": true,
+      "skip_poc": false,
+      "auto_run": true
+    },
+    "total_time_seconds": 104.71062898635864
+  },
+  "token_usage": {
+    "by_agent": {
+      "analyzer": {
+        "prompt_tokens": 2531,
+        "completion_tokens": 125,
+        "total_tokens": 2656,
+        "call_count": 1
+      },
+      "skeptic": {
+        "prompt_tokens": 600,
+        "completion_tokens": 201,
+        "total_tokens": 801,
+        "call_count": 1
+      },
+      "exploiter": {
+        "prompt_tokens": 1022,
+        "completion_tokens": 407,
+        "total_tokens": 1429,
+        "call_count": 2
+      }
+    },
+    "by_model": {
+      "qwen2.5-coder:7b": {
+        "prompt_tokens": 4153,
+        "completion_tokens": 733,
+        "total_tokens": 4886,
+        "call_count": 4
+      }
+    },
+    "total": {
+      "prompt_tokens": 4153,
+      "completion_tokens": 733,
+      "total_tokens": 4886,
+      "call_count": 4
+    }
+  },
+  "code_metrics": {
+    "total_lines": 12,
+    "file_count": 1,
+    "files": [
+      "C:\\Project\\VLD\\uploads\\e3078cb6-60c8-476c-9071-fbf50aae053c_PastedContract.sol"
+    ]
+  },
+  "time_metrics": {
+    "total_seconds": 104.71062898635864,
+    "stage_times": {
+      "initialization": 0.0,
+      "static_analysis": 1.2639460563659668,
+      "project_context_agent": 0.002004384994506836,
+      "analyzer_agent": 17.052581787109375,
+      "skeptic_agent": 11.15462327003479,
+      "exploiter_agent": 21.93745446205139,
+      "generator_agent": 48.80488109588623,
+      "exploit_runner": 4.48771333694458,
+      "results_reporting": 0.0
+    }
+  },
+  "derived_metrics": {
+    "tokens_per_second": 46.661929617828314,
+    "tokens_per_loc": 407.1666666666667
+  }
+}

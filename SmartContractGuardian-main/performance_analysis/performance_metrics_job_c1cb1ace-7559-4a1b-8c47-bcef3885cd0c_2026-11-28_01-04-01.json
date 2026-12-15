@@ -1,0 +1,71 @@
+{
+  "run_info": {
+    "timestamp": "2026-11-28_01-02-54",
+    "config": {
+      "analyzer_model": "qwen2.5-coder:7b",
+      "skeptic_model": "qwen2.5-coder:7b",
+      "exploiter_model": "qwen2.5-coder:7b",
+      "generator_model": "qwen2.5-coder:7b",
+      "context_model": "qwen2.5-coder:7b",
+      "all_models": null,
+      "use_rag": true,
+      "skip_poc": false,
+      "auto_run": true
+    },
+    "total_time_seconds": 66.48194122314453
+  },
+  "token_usage": {
+    "by_agent": {
+      "analyzer": {
+        "prompt_tokens": 3650,
+        "completion_tokens": 265,
+        "total_tokens": 3915,
+        "call_count": 1
+      },
+      "skeptic": {
+        "prompt_tokens": 641,
+        "completion_tokens": 158,
+        "total_tokens": 799,
+        "call_count": 1
+      }
+    },
+    "by_model": {
+      "qwen2.5-coder:7b": {
+        "prompt_tokens": 4291,
+        "completion_tokens": 423,
+        "total_tokens": 4714,
+        "call_count": 2
+      }
+    },
+    "total": {
+      "prompt_tokens": 4291,
+      "completion_tokens": 423,
+      "total_tokens": 4714,
+      "call_count": 2
+    }
+  },
+  "code_metrics": {
+    "total_lines": 15,
+    "file_count": 1,
+    "files": [
+      "C:\\Project\\VLD\\uploads\\c1cb1ace-7559-4a1b-8c47-bcef3885cd0c_ReentrancyVault.sol"
+    ]
+  },
+  "time_metrics": {
+    "total_seconds": 66.48194122314453,
+    "stage_times": {
+      "initialization": 0.000514984130859375,
+      "static_analysis": 7.577705144882202,
+      "project_context_agent": 0.01051187515258789,
+      "analyzer_agent": 21.65579867362976,
+      "skeptic_agent": 7.6149001121521,
+      "exploiter_agent": 0.0,
+      "generator_agent": 29.617515325546265,
+      "results_reporting": 0.0
+    }
+  },
+  "derived_metrics": {
+    "tokens_per_second": 70.90647344633949,
+    "tokens_per_loc": 314.26666666666665
+  }
+}

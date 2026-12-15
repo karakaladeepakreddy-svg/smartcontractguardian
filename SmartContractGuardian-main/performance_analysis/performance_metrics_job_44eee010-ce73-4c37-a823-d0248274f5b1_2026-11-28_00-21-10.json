@@ -1,0 +1,61 @@
+{
+  "run_info": {
+    "timestamp": "2026-11-28_00-19-05",
+    "config": {
+      "analyzer_model": "qwen2.5-coder:7b",
+      "skeptic_model": "qwen2.5-coder:7b",
+      "exploiter_model": "qwen2.5-coder:7b",
+      "generator_model": "qwen2.5-coder:7b",
+      "context_model": "qwen2.5-coder:7b",
+      "all_models": null,
+      "use_rag": true,
+      "skip_poc": true,
+      "auto_run": false
+    },
+    "total_time_seconds": 125.04104852676392
+  },
+  "token_usage": {
+    "by_agent": {
+      "analyzer": {
+        "prompt_tokens": 2605,
+        "completion_tokens": 1171,
+        "total_tokens": 3776,
+        "call_count": 1
+      }
+    },
+    "by_model": {
+      "qwen2.5-coder:7b": {
+        "prompt_tokens": 2605,
+        "completion_tokens": 1171,
+        "total_tokens": 3776,
+        "call_count": 1
+      }
+    },
+    "total": {
+      "prompt_tokens": 2605,
+      "completion_tokens": 1171,
+      "total_tokens": 3776,
+      "call_count": 1
+    }
+  },
+  "code_metrics": {
+    "total_lines": 47,
+    "file_count": 1,
+    "files": [
+      "C:\\Project\\VLD\\uploads\\44eee010-ce73-4c37-a823-d0248274f5b1_e0f7b4f2-2ec5-47f4-91e4-829331bd0503_PastedContract.sol"
+    ]
+  },
+  "time_metrics": {
+    "total_seconds": 125.04104852676392,
+    "stage_times": {
+      "initialization": 0.0,
+      "static_analysis": 0.7206215858459473,
+      "project_context_agent": 0.0010004043579101562,
+      "analyzer_agent": 124.31537795066833
+    }
+  },
+  "derived_metrics": {
+    "tokens_per_second": 30.19808330535377,
+    "tokens_per_loc": 80.34042553191489
+  }
+}

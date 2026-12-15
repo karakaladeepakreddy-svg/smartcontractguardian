@@ -1,0 +1,77 @@
+{
+  "run_info": {
+    "timestamp": "2026-10-27_15-23-43",
+    "config": {
+      "analyzer_model": "qwen2.5-coder:7b",
+      "skeptic_model": "qwen2.5-coder:7b",
+      "exploiter_model": "qwen2.5-coder:7b",
+      "generator_model": "qwen2.5-coder:7b",
+      "context_model": "qwen2.5-coder:7b",
+      "all_models": null,
+      "use_rag": true,
+      "skip_poc": false,
+      "auto_run": true
+    },
+    "total_time_seconds": 98.58407998085022
+  },
+  "token_usage": {
+    "by_agent": {
+      "analyzer": {
+        "prompt_tokens": 3305,
+        "completion_tokens": 235,
+        "total_tokens": 3540,
+        "call_count": 1
+      },
+      "skeptic": {
+        "prompt_tokens": 583,
+        "completion_tokens": 111,
+        "total_tokens": 694,
+        "call_count": 1
+      },
+      "exploiter": {
+        "prompt_tokens": 540,
+        "completion_tokens": 120,
+        "total_tokens": 660,
+        "call_count": 1
+      }
+    },
+    "by_model": {
+      "qwen2.5-coder:7b": {
+        "prompt_tokens": 4428,
+        "completion_tokens": 466,
+        "total_tokens": 4894,
+        "call_count": 3
+      }
+    },
+    "total": {
+      "prompt_tokens": 4428,
+      "completion_tokens": 466,
+      "total_tokens": 4894,
+      "call_count": 3
+    }
+  },
+  "code_metrics": {
+    "total_lines": 14,
+    "file_count": 1,
+    "files": [
+      "C:\\Project\\VLD\\uploads\\7f16cc9f-588e-4ae3-aad5-bccf0851b663_PastedContract.sol"
+    ]
+  },
+  "time_metrics": {
+    "total_seconds": 98.58407998085022,
+    "stage_times": {
+      "initialization": 0.0,
+      "static_analysis": 1.2112712860107422,
+      "project_context_agent": 0.0010035037994384766,
+      "analyzer_agent": 23.569533109664917,
+      "skeptic_agent": 7.243688106536865,
+      "exploiter_agent": 7.631639003753662,
+      "generator_agent": 58.92396068572998,
+      "results_reporting": 0.0
+    }
+  },
+  "derived_metrics": {
+    "tokens_per_second": 49.64290381317806,
+    "tokens_per_loc": 349.57142857142856
+  }
+}
