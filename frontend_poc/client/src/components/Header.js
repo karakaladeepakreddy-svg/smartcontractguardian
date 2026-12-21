@@ -44,7 +44,7 @@ const Header = () => {
         </div>
 
         <div className="header-right">
-          <a href="https://github.com/sayeedur007-design/SmartContractGuardian" target="_blank" rel="noopener noreferrer" className="github-button" onClick={closeMenu}>
+          <a href="https://github.com/karakaladeepakreddy-svg/smartcontractguardian" target="_blank" rel="noopener noreferrer" className="github-button" onClick={closeMenu}>
             <GitFork size={18} />
             <span>GitHub</span>
           </a>
