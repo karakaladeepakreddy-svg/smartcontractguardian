@@ -70,7 +70,14 @@ class AnalyzerAgent:
                 
                 # Check if retriever is enabled
                 if self.retriever:
-                    relevant_docs = self._retrieve_security_context(retrieval_queries)
+                    # The knowledge base needs Ollama for embeddings. Losing it must
+                    # not discard the deterministic findings below.
+                    try:
+                        relevant_docs = self._retrieve_security_context(retrieval_queries)
+                    except Exception as exc:
+                        logger.warning("RAG retrieval unavailable; continuing without it: %s", exc)
+                        print_warning(f"Knowledge base unavailable; continuing without it: {exc}")
+                        relevant_docs = []
                     logger.info("Analyzer RAG results: %d", len(relevant_docs))
                     progress.update(task, description=f"Found {len(relevant_docs)} relevant patterns")
                 else:

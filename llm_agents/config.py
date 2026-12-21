@@ -27,7 +27,7 @@ class ModelConfig:
         poc_max_retries: int = 3,
         forge_build_timeout: int = 30,
         forge_test_timeout: int = 30,
-        ollama_request_timeout: int = 180,
+        ollama_request_timeout: Optional[int] = None,
     ):
         self.analyzer_model = "qwen2.5-coder:7b" if analyzer_model == "ollama" else analyzer_model
         self.skeptic_model = "qwen2.5-coder:7b" if skeptic_model == "ollama" else skeptic_model
@@ -42,6 +42,9 @@ class ModelConfig:
         self.poc_max_retries = max(0, poc_max_retries)
         self.forge_build_timeout = max(1, forge_build_timeout)
         self.forge_test_timeout = max(1, forge_test_timeout)
+        # Seconds per AI request. Raise OLLAMA_REQUEST_TIMEOUT in .env on slow PCs.
+        if ollama_request_timeout is None:
+            ollama_request_timeout = int(os.getenv("OLLAMA_REQUEST_TIMEOUT") or 180)
         self.ollama_request_timeout = max(10, ollama_request_timeout)
 
         self.is_reasoning_model = {
