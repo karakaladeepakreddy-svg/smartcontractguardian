@@ -1,3 +1,4 @@
+import os
 from typing import Dict, Optional, Tuple
 from dotenv import load_dotenv
 
@@ -33,7 +34,7 @@ class ModelConfig:
         self.exploiter_model = "qwen2.5-coder:7b" if exploiter_model == "ollama" else exploiter_model
         self.generator_model = "qwen2.5-coder:7b" if generator_model == "ollama" else generator_model
         self.context_model = "qwen2.5-coder:7b" if context_model == "ollama" else context_model
-        self.base_url = base_url
+        self.base_url = base_url or os.getenv("OLLAMA_BASE_URL") or None
         self.skip_poc_generation = skip_poc_generation
         self.export_markdown = export_markdown
         self.poc_generation_attempts = max(1, poc_generation_attempts)

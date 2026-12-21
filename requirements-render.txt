@@ -1,0 +1,16 @@
+# Slim set for the Render image. Versions come from requirements.txt
+# (install with: pip install -r requirements-render.txt -c requirements.txt).
+# ChromaDB and the Ollama packages are left out: they need an Ollama server,
+# and the app continues without them.
+flask
+flask-cors
+flask-socketio
+simple-websocket
+python-dotenv
+requests
+rich
+langchain
+langchain-core
+slither-analyzer
+jsonschema
+eth-utils

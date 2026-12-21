@@ -446,7 +446,7 @@ def start_analysis():
         skeptic_model=data.get('skeptic_model', 'ollama'),
         exploiter_model=data.get('exploiter_model', 'ollama'),
         generator_model=data.get('generator_model', 'ollama'),
-        skip_poc_generation=data.get('skip_poc_generation', False),
+        skip_poc_generation=data.get('skip_poc_generation', False) or os.environ.get('SKIP_POC_GENERATION') == '1',
         export_markdown=data.get('export_markdown', False),
     )
 
@@ -2027,8 +2027,11 @@ def _should_open_browser():
 if __name__ == '__main__':
     import threading
     os.chdir(PROJECT_ROOT)
-    if _should_open_browser():
+    # Render sets RENDER and PORT. Never expose the debugger on a public host.
+    hosted = bool(os.environ.get('RENDER'))
+    port = int(os.environ.get('PORT', 3000)) if hosted else 3000
+    if not hosted and _should_open_browser():
         threading.Thread(target=open_browser, daemon=True).start()
     
     # Match the port with your socket in the frontend
-    socketio.run(app, debug=True, host='0.0.0.0', port=3000, allow_unsafe_werkzeug=True)
+    socketio.run(app, debug=not hosted, host='0.0.0.0', port=port, allow_unsafe_werkzeug=True)

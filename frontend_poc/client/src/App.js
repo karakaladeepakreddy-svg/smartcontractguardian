@@ -20,7 +20,7 @@ import {
 import "./App.css";
 
 // Initialize socket.io client - make sure port matches your backend
-const socket = io("http://localhost:3000");
+const socket = io(); // same address that served the page
 const asObject = (value) => value && typeof value === "object" && !Array.isArray(value) ? value : null;
 
 const validateCompletedResponse = (payload) => {

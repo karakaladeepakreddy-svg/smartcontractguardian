@@ -4,7 +4,7 @@ import { Download, FileCode2, FolderOpen, RotateCcw, ShieldCheck, UploadCloud } 
 import { fetchSecureGeneration, generateSecureContract } from "../services/api";
 import SecureGenerationProgress from "./SecureGenerationProgress";
 
-const API_ORIGIN = "http://localhost:3000";
+const API_ORIGIN = window.location.origin;
 const initialGenerationState = () => ({ generationId: null, currentStage: "contract_received", completedStages: [], failedStage: null, repairAttempted: false, message: "Preparing secure generation", detail: "Connecting to the local security pipeline.", status: "idle" });
 const newId = () => window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 
