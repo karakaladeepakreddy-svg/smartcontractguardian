@@ -36,8 +36,8 @@ def _solc_for_source(filepath: str) -> tuple[str | None, str]:
     legacy_solc = Path(r"C:\Solidity\solc-0.4.26\solc.exe")
     if not legacy_solc.is_file():
         raise RuntimeError(
-            "Solidity 0.4.x source requires the local legacy compiler at "
-            f"{legacy_solc}, but it is unavailable."
+            "Solidity 0.4.x contracts are not supported here because the old "
+            "0.4.26 compiler is not installed. Please use a contract written for Solidity 0.8.x."
         )
     return str(legacy_solc), "--optimize"
 

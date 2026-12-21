@@ -231,6 +231,8 @@ def _run_secure_generation(generation_id):
             'contracts_dir': temporary_path,
         }
         _secure_generation_event(generation_id, 'security_context', 'active', 'Building security context', 'Examining contract relationships and preparing context for the local security agents.')
+        if os.environ.get('RENDER') and not os.environ.get('OLLAMA_BASE_URL'):
+            raise RuntimeError('This online version runs without AI. To use the Secure Contract Generator, run the app on your own computer with Ollama.')
         is_ready, err_msg = validate_ollama_setup(['qwen2.5-coder:7b', 'nomic-embed-text:latest'])
         if not is_ready:
             raise RuntimeError(err_msg)

@@ -37,7 +37,7 @@ code {
 
 .site-header-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   max-width: 1440px;
   margin: 0 auto;
@@ -219,16 +219,15 @@ code {
   .nav-link { padding: 0.72rem 0.95rem; }
 }
 
-@media (max-width: 780px) {
+/* Below this width the title and the menu buttons no longer fit side by side. */
+@media (max-width: 1140px) {
   .site-header-inner {
-    grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.85rem;
     padding: 0.95rem 1rem;
   }
 
   .header-center {
-    grid-column: 1 / -1;
-    justify-self: stretch;
+    justify-self: end;
   }
 
   .site-nav {
