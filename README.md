@@ -255,53 +255,63 @@ The system is an analysis aid, not a substitute for a professional audit or a gu
 ## 📁 Project Structure
 
 ```text
-
-VLD/
-
+SmartContractGuardian-main/
 ├── frontend_poc/
-
-│   ├── app.py                     # Flask API, Socket.IO events, web-serving entry point
-
-│   └── client/                    # React application
-
+│   ├── app.py                      # Flask API, Socket.IO events, web-serving entry point
+│   ├── client/                     # React application
+│   ├── README.md                   # Notes about the web interface
+│   └── package-lock.json           # Empty npm lock file
 ├── llm_agents/
+│   ├── __init__.py
+│   ├── agent_coordinator.py        # Analysis workflow orchestration
+│   ├── config.py                   # Local model and timeout configuration
+│   ├── ollama_client.py            # Ollama-compatible client and readiness checks
+│   └── agents/                     # Analyzer, Skeptic, Exploiter, Generator, Runner, context agents
+├── static_analysis/                # Slither integration, detectors, call-graph support
+├── rag/                            # ChromaDB ingestion and retrieval helpers
+├── known_vulnerabilities/          # Vulnerability corpus and manifest
+├── utils/                          # Fetching, reporting, token, and helper utilities
+├── examples/                       # Example contracts and sample outputs
+├── Testing Sol contracts/          # Sample contracts for trying the app, also used by the tests
+├── tests/                          # Secure-generator and analyzer tests
+├── benchmark_data/                 # Benchmark inputs
+├── benchmark_data_no_errors/       # Benchmark contracts without vulnerabilities
+├── benchmark_results/              # Saved benchmark outputs
+├── performance_analysis/           # Stored performance metrics
+├── chroma_db_v2/                   # Persistent active RAG vector store
+├── assests/                        # Screenshots used in this README
+├── main.py                         # CLI analysis entry point
+├── benchmark.py                    # Benchmark script
+├── ctfbench_evaluator.py           # CTFBench evaluation script
+├── exploit_success_evaluator.py    # Exploit success evaluation script
+├── requirements.txt                # Python dependencies
+├── requirements-render.txt         # Smaller set of dependencies for Render
+├── Dockerfile                      # Image that Render builds and runs
+├── render.yaml                     # Render service settings
+├── vulnerability_categories.json   # Analyzer category guidance
+├── raw_llm_response.txt            # Last raw Analyzer response
+├── scratch_lottery.json            # Saved result for the Lottery sample
+├── validation_vulnerablebank.json  # Saved result for the VulnerableBank sample
+├── README.md                       # This file
+├── .dockerignore                   # Files left out of the Render image
+├── .gitignore                      # Files left out of Git
+├── .gitmodules                     # forge-std submodule reference
+└── .solhint.json                   # Solidity linter rules
+```
 
-│   ├── agent_coordinator.py       # Analysis workflow orchestration
+These exist only on your own computer. Git ignores them, or they appear when you run the app:
 
-│   ├── config.py                  # Local model and timeout configuration
-
-│   ├── ollama_client.py           # Ollama-compatible client and readiness checks
-
-│   └── agents/                    # Analyzer, Skeptic, Exploiter, Generator, Runner, context agents
-
-├── static_analysis/               # Slither integration, detectors, call-graph support
-
-├── rag/                           # ChromaDB ingestion and retrieval helpers
-
-├── known_vulnerabilities/         # Vulnerability corpus and manifest
-
-├── exploit/                       # Foundry project, generated PoC workspace, Forge configuration
-
-├── utils/                         # Fetching, reporting, token, and helper utilities
-
-├── examples/                      # Example contracts and sample outputs
-
-├── tests/                         # Secure-generator and analyzer tests
-
-├── benchmark_data/                # Benchmark inputs
-
-├── benchmark_results/             # Saved benchmark outputs
-
-├── performance_analysis/          # Stored performance metrics
-
-├── chroma_db_v2/                  # Persistent active RAG vector store
-
-├── main.py                        # CLI analysis entry point
-
-├── requirements.txt               # Python dependencies
-
-└── vulnerability_categories.json  # Analyzer category guidance
-
+```text
+SmartContractGuardian-main/
+├── exploit/                        # Foundry workspace, filled when scans run
+├── uploads/                        # Contracts uploaded through the web app
+├── reports/                        # Generated reports and validation logs
+├── scratch/                        # Experiments and temporary files
+├── chroma_db/                      # Older vector store
+├── .venv/                          # Python virtual environment
+├── .vscode/                        # VS Code tasks
+├── .pytest_cache/                  # Test cache
+└── .env                            # Local settings and API keys
 ```
 
 ---

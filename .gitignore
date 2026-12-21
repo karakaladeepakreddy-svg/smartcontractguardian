@@ -89,3 +89,8 @@ repomix-output.txt
 # Uncomment if you don't want benchmark datasets tracked
 # benchmark_data/
 # benchmark_data_no_errors/
+
+# Local working files
+scratch/
+uploads/
+exploit/src/
