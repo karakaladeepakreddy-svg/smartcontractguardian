@@ -12,7 +12,9 @@ SmartContractGuardian (VLD) combines Slither-based static analysis with source-g
 
 - 🌍 Live Demo: [ADD LINK]
 
-- 💻 GitHub Repository: https://github.com/sayeedur007-design/SmartContractGuardian
+- 💻 GitHub Repository: https://github.com/karakaladeepakreddy-svg/smartcontractguardian
+
+- 🙏 Original project: https://github.com/sayeedur007-design/SmartContractGuardian
 
 - 📚 Documentation: [ADD LINK]
 
